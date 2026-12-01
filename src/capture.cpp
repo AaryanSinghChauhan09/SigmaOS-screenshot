@@ -2714,7 +2714,7 @@ QString recognizeText(const QImage &image, QString &error) {
   QString languages = qEnvironmentVariable("OMASNAP_OCR_LANGS");
   if (languages.isEmpty())
     languages =
-        qEnvironmentVariable("OMARCHY_OCR_LANGS", QStringLiteral("eng"));
+        qEnvironmentVariable("SIGMAOS_OCR_LANGS", QStringLiteral("eng"));
   languages = languages.trimmed();
   // Tesseract's OpenMP build starts a thread per core and spins them; on a
   // screenshot that costs about three times the CPU and adds wall time
@@ -2747,8 +2747,8 @@ bool notifySavedCaptures() {
 
 namespace {
 
-// The --notify toast's wording lives in Omarchy's catalog under these keys.
-constexpr std::array<std::pair<const char *, const char *>, 4> kOmarchyText{{
+// The --notify toast's wording lives in SigmaOS's catalog under these keys.
+constexpr std::array<std::pair<const char *, const char *>, 4> kSigmaOSText{{
     {"Screenshot saved", "capture.screenshotSaved"},
     {"Screenshot saved and copied", "capture.screenshotSavedCopied"},
     {"Open", "capture.screenshotOpen"},
@@ -2756,14 +2756,14 @@ constexpr std::array<std::pair<const char *, const char *>, 4> kOmarchyText{{
 }};
 
 /// Looks up the toast's wording with sigmaos-i18n, all at once. English
-/// stays wherever a lookup fails or Omarchy has no entry and echoes the key.
+/// stays wherever a lookup fails or SigmaOS has no entry and echoes the key.
 std::function<QString(const QString &)> sigmaosText() {
-  std::array<QProcess, kOmarchyText.size()> lookups;
-  for (std::size_t index = 0; index < kOmarchyText.size(); ++index)
+  std::array<QProcess, kSigmaOSText.size()> lookups;
+  for (std::size_t index = 0; index < kSigmaOSText.size(); ++index)
     lookups[index].start(QStringLiteral("sigmaos-i18n"),
-                         {QString::fromLatin1(kOmarchyText[index].second)});
+                         {QString::fromLatin1(kSigmaOSText[index].second)});
   QHash<QString, QString> words;
-  for (std::size_t index = 0; index < kOmarchyText.size(); ++index) {
+  for (std::size_t index = 0; index < kSigmaOSText.size(); ++index) {
     QProcess &lookup = lookups[index];
     if (!lookup.waitForFinished(1000)) {
       lookup.kill();
@@ -2772,8 +2772,8 @@ std::function<QString(const QString &)> sigmaosText() {
     }
     const QString word = QString::fromUtf8(lookup.readAllStandardOutput()).trimmed();
     if (lookup.exitCode() == 0 && !word.isEmpty() &&
-        word != QLatin1String(kOmarchyText[index].second))
-      words.insert(QString::fromLatin1(kOmarchyText[index].first), word);
+        word != QLatin1String(kSigmaOSText[index].second))
+      words.insert(QString::fromLatin1(kSigmaOSText[index].first), word);
   }
   return [words](const QString &english) { return words.value(english, english); };
 }

@@ -487,7 +487,7 @@ captureNotificationArguments(
     const QString &recentId = {}, bool actions = false,
     const std::function<QString(const QString &)> &text = {});
 /** Starts sigmaos-notification-send through the launcher when one is given,
- *  with Open and Edit buttons under --notify, worded in Omarchy's language.
+ *  with Open and Edit buttons under --notify, worded in SigmaOS's language.
  *  Reading the saved image's size and looking up that wording start
  *  processes and touch the disk, so call it on a worker whenever imagePath
  *  is set. */

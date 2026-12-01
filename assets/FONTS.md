@@ -1,7 +1,7 @@
 # Bundled annotation fonts
 
 Omasnap bundles its annotation faces so saved captures render identically on
-every Omarchy installation.
+every SigmaOS installation.
 
 - `Neucha.ttf` is the unmodified face from the official Google Fonts
   collection:

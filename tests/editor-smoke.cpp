@@ -2791,7 +2791,7 @@ bool runPostCaptureChecks(QString &error, bool autosave) {
     qputenv("OMASNAP_NOTIFY", "1");
     const auto restoreNotify = qScopeGuard([] { qunsetenv("OMASNAP_NOTIFY"); });
     // Keep the wording English whatever this desktop's language is.
-    if (!executable(QStringLiteral("omarchy-i18n"),
+    if (!executable(QStringLiteral("sigmaos-i18n"),
                     QByteArrayLiteral("#!/bin/sh\nprintf '%s' \"$1\"\n")))
       return false;
     for (const bool fresh : {true, false}) {
@@ -2802,7 +2802,7 @@ bool runPostCaptureChecks(QString &error, bool autosave) {
       QStringList toast;
       editor.setProcessLauncherForTest([&](const QString &program,
                                            const QStringList &args) {
-        if (program == QStringLiteral("omarchy-notification-send"))
+        if (program == QStringLiteral("sigmaos-notification-send"))
           toast = args;
         else
           pin = args.last();
@@ -6539,7 +6539,7 @@ bool runRecentsShelfSmoke(QApplication &application, QString &error) {
 }
 
 /**
- * omarchy-notification-send treats everything after --exec as the click
+ * sigmaos-notification-send treats everything after --exec as the click
  * command's argv and runs it without shell parsing. The saved-capture
  * notification must therefore put --exec last and pass the program and the
  * file URL as separate words; a quoted single string or a trailing -t would
@@ -6626,9 +6626,9 @@ bool runNotificationArgvCheck(QString &error) {
                 .arg(toast.join(QStringLiteral(" | ")));
     return false;
   }
-  // Under --notify the wording comes from Omarchy's catalog, and an entry
-  // Omarchy lacks (omarchy-i18n echoes its key) stays English.
-  QFile i18n(directory.filePath(QStringLiteral("omarchy-i18n")));
+  // Under --notify the wording comes from SigmaOS's catalog, and an entry
+  // SigmaOS lacks (sigmaos-i18n echoes its key) stays English.
+  QFile i18n(directory.filePath(QStringLiteral("sigmaos-i18n")));
   if (!i18n.open(QIODevice::WriteOnly) ||
       i18n.write("#!/bin/sh\ncase \"$1\" in\n"
                  "  capture.screenshotSaved) printf 'Sk\303\246rmbillede gemt' ;;\n"
@@ -6653,7 +6653,7 @@ bool runNotificationArgvCheck(QString &error) {
   if (!worded.contains(QStringLiteral("Skærmbillede gemt")) ||
       !worded.contains(QStringLiteral("Åbn")) ||
       !worded.contains(QStringLiteral("Edit"))) {
-    error = QStringLiteral("--notify toast did not use Omarchy's wording: %1")
+    error = QStringLiteral("--notify toast did not use SigmaOS's wording: %1")
                 .arg(worded.join(QStringLiteral(" | ")));
     return false;
   }
@@ -12673,12 +12673,12 @@ int main(int argc, char **argv) {
   if (!smokeState.isValid())
     return 18;
   qputenv("XDG_STATE_HOME", smokeState.path().toUtf8());
-  // Outputs notify through omarchy-notification-send. Answer those with a
+  // Outputs notify through sigmaos-notification-send. Answer those with a
   // no-op so a run on a desktop does not post notifications for temporary
   // PNGs that are gone before the daemon loads them.
   QTemporaryDir quietCommands;
   QFile notifier(QDir(quietCommands.path())
-                     .filePath(QStringLiteral("omarchy-notification-send")));
+                     .filePath(QStringLiteral("sigmaos-notification-send")));
   if (!quietCommands.isValid() || !notifier.open(QIODevice::WriteOnly) ||
       notifier.write("#!/bin/sh\n") < 0 ||
       !notifier.setPermissions(QFileDevice::ReadOwner |
@@ -14245,18 +14245,18 @@ int main(int argc, char **argv) {
            .contains(QStringLiteral("OCR smoke test 42")))
     return 5;
   const QByteArray savedOmasnapLangs = qgetenv("OMASNAP_OCR_LANGS");
-  const QByteArray savedOmarchyLangs = qgetenv("OMARCHY_OCR_LANGS");
+  const QByteArray savedSigmaOSLangs = qgetenv("SIGMAOS_OCR_LANGS");
   qputenv("OMASNAP_OCR_LANGS", "");
-  qputenv("OMARCHY_OCR_LANGS", "eng");
+  qputenv("SIGMAOS_OCR_LANGS", "eng");
   const QString fallbackOcr = recognizeText(ocrImage, ocrError);
   if (savedOmasnapLangs.isEmpty())
     qunsetenv("OMASNAP_OCR_LANGS");
   else
     qputenv("OMASNAP_OCR_LANGS", savedOmasnapLangs);
-  if (savedOmarchyLangs.isEmpty())
-    qunsetenv("OMARCHY_OCR_LANGS");
+  if (savedSigmaOSLangs.isEmpty())
+    qunsetenv("SIGMAOS_OCR_LANGS");
   else
-    qputenv("OMARCHY_OCR_LANGS", savedOmarchyLangs);
+    qputenv("SIGMAOS_OCR_LANGS", savedSigmaOSLangs);
   if (!fallbackOcr.contains(QStringLiteral("OCR smoke test 42")))
     return 65;
   // Tesseract's OpenMP pool spins on every core for no gain on a screenshot:

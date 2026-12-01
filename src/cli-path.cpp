@@ -50,7 +50,7 @@ void configureCaptureCommandLine(QCommandLineParser &parser, bool beforeQt) {
   }
   parser.setApplicationDescription(QStringLiteral(
       "Native Wayland screenshot and annotation overlay for Hyprland and "
-      "Omarchy.\n"
+      "SigmaOS.\n"
       "\n"
       "With no target, drag for a region, click a window, or click open "
       "space for\nthe full focused monitor. Captures save, copy to the clipboard, "

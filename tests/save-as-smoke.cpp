@@ -301,7 +301,7 @@ bool runSaveAsSmoke(QString &error) {
     qputenv("OMASNAP_NOTIFY", "1");
     const auto restoreNotify = qScopeGuard([] { qunsetenv("OMASNAP_NOTIFY"); });
     // Keep the wording English whatever this desktop's language is.
-    QFile i18n(directory.filePath(QStringLiteral("omarchy-i18n")));
+    QFile i18n(directory.filePath(QStringLiteral("sigmaos-i18n")));
     if (!i18n.open(QIODevice::WriteOnly) ||
         i18n.write("#!/bin/sh\nprintf '%s' \"$1\"\n") < 0 ||
         !i18n.setPermissions(QFileDevice::ReadOwner | QFileDevice::ExeOwner))
@@ -314,7 +314,7 @@ bool runSaveAsSmoke(QString &error) {
     QStringList toast;
     bool previewed = false;
     editor.setProcessLauncherForTest([&](const QString &program, const QStringList &args) {
-      if (program == QStringLiteral("omarchy-notification-send"))
+      if (program == QStringLiteral("sigmaos-notification-send"))
         toast = args;
       else
         previewed = true;
