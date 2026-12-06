@@ -21,7 +21,7 @@ jobs:
         run: pacman -Syu --noconfirm --needed git
 
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           # Tags, so git describe can name the version.
           fetch-depth: 0
@@ -50,6 +50,6 @@ jobs:
           tar -C stage -czf "$archive" .
 
       - name: Attach artifact to the release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           files: ${{ env.CAPTURE_ARCHIVE }}
