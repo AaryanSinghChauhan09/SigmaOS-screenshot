@@ -31,7 +31,7 @@ jobs:
 
       - name: Install the package's dependencies
         run: |
-          curl -fsSL "https://raw.githubusercontent.com/AaryanSinghChauhan09/sigmaos-pkgs/master/pkgbuilds/omasnap/PKGBUILD" -o "$RUNNER_TEMP/PKGBUILD"
+          curl -fsSL "https://raw.githubusercontent.com/AaryanSinghChauhan09/SigmaOS-pkg-core/main/pkgbuilds/sigmaos-screenshot/PKGBUILD" -o "$RUNNER_TEMP/PKGBUILD"
           source "$RUNNER_TEMP/PKGBUILD"
           deps=("${depends[@]}" "${makedepends[@]}")
           pacman -S --noconfirm --needed base-devel cmake "${deps[@]%%[<>=]*}"

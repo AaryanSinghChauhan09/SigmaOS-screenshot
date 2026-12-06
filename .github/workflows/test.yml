@@ -24,9 +24,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Install the package's dependencies
-        # The PKGBUILD will live in SigmaOS-pkg-core once that repo carries recipes; until then the deps CMakeLists declares are installed directly.
+        # The PKGBUILD in SigmaOS-pkg-core is the dependency list of record.
         run: |
-          pacman -S --noconfirm --needed base-devel cmake dbus pkgconf qt6-base layer-shell-qt wayland wayland-protocols libdeflate
+          curl -fsSL "https://raw.githubusercontent.com/AaryanSinghChauhan09/SigmaOS-pkg-core/main/pkgbuilds/sigmaos-screenshot/PKGBUILD" -o "$RUNNER_TEMP/PKGBUILD"
+          source "$RUNNER_TEMP/PKGBUILD"
+          deps=("${depends[@]}" "${makedepends[@]}")
+          pacman -S --noconfirm --needed base-devel cmake dbus "${deps[@]%%[<>=]*}"
 
       - name: Set up a user and a locale like a desktop's
         # Root can read any file, so tests about unreadable ones need an ordinary user, with a second group for tests that change a file's group; and the container generates no locale.
