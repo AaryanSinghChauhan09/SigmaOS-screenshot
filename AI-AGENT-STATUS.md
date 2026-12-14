@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-screenshot
 - **Description:** (no description)
-- **Implementation:** No source files detected (meta/docs only)
-- **Language:** shell · **Maturity:** unknown
+- **Implementation:** Rust crate — 1 source file(s), ~351 LOC
+- **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** docs: add STATUS.md with status, connections, AI rules, and roadmap (2026-12-08)
+- **Last commit:** feat: real screenshot tool implementation closes gnome-screenshot gap (2026-12-11)
 - **Working tree:** clean
 
 ## Connection status
