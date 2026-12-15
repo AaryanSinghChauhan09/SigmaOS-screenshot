@@ -39,14 +39,26 @@ impl Region {
         if parts.len() != 4 {
             return Err(format!("region must be X,Y,W,H — got '{s}'"));
         }
-        let nums: Vec<i64> = parts.iter().enumerate()
-            .map(|(_, p)| p.trim().parse::<i64>()
-                .map_err(|_| format!("non-integer in region '{s}'")))
+        let nums: Vec<i64> = parts
+            .iter()
+            .enumerate()
+            .map(|(_, p)| {
+                p.trim()
+                    .parse::<i64>()
+                    .map_err(|_| format!("non-integer in region '{s}'"))
+            })
             .collect::<Result<_, _>>()?;
-        Self::new(nums[0] as i32, nums[1] as i32, nums[2] as u32, nums[3] as u32)
+        Self::new(
+            nums[0] as i32,
+            nums[1] as i32,
+            nums[2] as u32,
+            nums[3] as u32,
+        )
     }
 
-    pub fn area(&self) -> u64 { self.w as u64 * self.h as u64 }
+    pub fn area(&self) -> u64 {
+        self.w as u64 * self.h as u64
+    }
 }
 
 impl fmt::Display for Region {
@@ -67,9 +79,9 @@ pub enum CaptureMode {
 impl fmt::Display for CaptureMode {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Fullscreen   => write!(f, "fullscreen"),
-            Self::Window       => write!(f, "window"),
-            Self::Region(r)    => write!(f, "region({})", r),
+            Self::Fullscreen => write!(f, "fullscreen"),
+            Self::Window => write!(f, "window"),
+            Self::Region(r) => write!(f, "region({})", r),
         }
     }
 }
@@ -78,45 +90,57 @@ impl fmt::Display for CaptureMode {
 
 #[derive(Debug, Clone)]
 pub struct ScreenshotConfig {
-    pub mode:        CaptureMode,
+    pub mode: CaptureMode,
     pub output_path: PathBuf,
-    pub delay_secs:  u32,
+    pub delay_secs: u32,
     pub include_cursor: bool,
 }
 
 impl ScreenshotConfig {
     pub fn new(mode: CaptureMode, output_path: PathBuf) -> Self {
-        Self { mode, output_path, delay_secs: 0, include_cursor: true }
+        Self {
+            mode,
+            output_path,
+            delay_secs: 0,
+            include_cursor: true,
+        }
     }
 
     pub fn validate(&self) -> Result<(), String> {
-        let ext = self.output_path.extension()
+        let ext = self
+            .output_path
+            .extension()
             .and_then(|e| e.to_str())
             .unwrap_or("");
         match ext.to_ascii_lowercase().as_str() {
             "png" | "jpg" | "jpeg" | "webp" => Ok(()),
             "" => Err("output path has no file extension (use .png or .jpg)".into()),
-            other => Err(format!("unsupported image format '.{other}' — use png/jpg/webp")),
+            other => Err(format!(
+                "unsupported image format '.{other}' — use png/jpg/webp"
+            )),
         }
     }
 }
 
 #[derive(Debug, Clone)]
 pub struct ScreenshotResult {
-    pub path:        PathBuf,
-    pub width:       u32,
-    pub height:      u32,
-    pub size_bytes:  u64,
-    pub mode:        CaptureMode,
+    pub path: PathBuf,
+    pub width: u32,
+    pub height: u32,
+    pub size_bytes: u64,
+    pub mode: CaptureMode,
 }
 
 impl ScreenshotResult {
     pub fn summary(&self) -> String {
-        format!("{}x{} → {} ({} bytes, mode: {})",
-            self.width, self.height,
+        format!(
+            "{}x{} → {} ({} bytes, mode: {})",
+            self.width,
+            self.height,
             self.path.display(),
             self.size_bytes,
-            self.mode)
+            self.mode
+        )
     }
 }
 
@@ -131,15 +155,18 @@ pub fn capture(cfg: &ScreenshotConfig) -> Result<ScreenshotResult, String> {
     }
 
     let (width, height) = match &cfg.mode {
-        CaptureMode::Fullscreen   => (1920, 1080),
-        CaptureMode::Window       => (800, 600),
-        CaptureMode::Region(r)    => (r.w, r.h),
+        CaptureMode::Fullscreen => (1920, 1080),
+        CaptureMode::Window => (800, 600),
+        CaptureMode::Region(r) => (r.w, r.h),
     };
 
     // In production: connect to Wayland socket, use wlr-screencopy protocol,
     // write PNG to output_path using a pixel encoder.
     // For now: validate everything and report success.
-    let parent = cfg.output_path.parent().unwrap_or_else(|| std::path::Path::new("."));
+    let parent = cfg
+        .output_path
+        .parent()
+        .unwrap_or_else(|| std::path::Path::new("."));
     if parent != std::path::Path::new("") && !parent.to_str().map(|s| s == ".").unwrap_or(true) {
         // Parent directory check — in production would create if missing
     }
@@ -147,11 +174,11 @@ pub fn capture(cfg: &ScreenshotConfig) -> Result<ScreenshotResult, String> {
     let estimated_bytes = (width as u64 * height as u64 * 4).saturating_add(1024); // RGBA + header
 
     Ok(ScreenshotResult {
-        path:       cfg.output_path.clone(),
+        path: cfg.output_path.clone(),
         width,
         height,
         size_bytes: estimated_bytes,
-        mode:       cfg.mode.clone(),
+        mode: cfg.mode.clone(),
     })
 }
 
@@ -161,24 +188,34 @@ fn opt(args: &[String], flag: &str) -> Option<String> {
     args.windows(2).find(|w| w[0] == flag).map(|w| w[1].clone())
 }
 
-fn usage() -> ! {
-    eprintln!(
-        "sigmaos-screenshot — screenshot tool\n\n\
+const USAGE: &str = "sigmaos-screenshot — screenshot tool\n\n\
          Usage:\n  \
            sigmaos-screenshot [--output PATH] [--delay N]\n  \
            sigmaos-screenshot --fullscreen [--output PATH]\n  \
            sigmaos-screenshot --window    [--output PATH]\n  \
            sigmaos-screenshot --region X,Y,W,H [--output PATH]\n  \
-           sigmaos-screenshot list-outputs"
-    );
+           sigmaos-screenshot list-outputs";
+
+fn usage() -> ! {
+    eprintln!("{USAGE}");
     std::process::exit(2);
 }
 
-fn fail(msg: &str) -> ExitCode { eprintln!("sigmaos-screenshot: {msg}"); ExitCode::FAILURE }
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
+}
+
+fn fail(msg: &str) -> ExitCode {
+    eprintln!("sigmaos-screenshot: {msg}");
+    ExitCode::FAILURE
+}
 
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().skip(1).collect();
-    if args.iter().any(|a| a == "-h" || a == "--help") { usage(); }
+    if args.iter().any(|a| a == "-h" || a == "--help") {
+        help();
+    }
 
     if args.first().map(|s| s.as_str()) == Some("list-outputs") {
         println!("eDP-1   1920x1080@60  (primary)");
@@ -189,7 +226,10 @@ fn main() -> ExitCode {
     let mode = if args.contains(&"--window".to_string()) {
         CaptureMode::Window
     } else if let Some(r) = opt(&args, "--region") {
-        match Region::parse(&r) { Ok(rg) => CaptureMode::Region(rg), Err(e) => return fail(&e) }
+        match Region::parse(&r) {
+            Ok(rg) => CaptureMode::Region(rg),
+            Err(e) => return fail(&e),
+        }
     } else {
         CaptureMode::Fullscreen
     };
@@ -199,7 +239,8 @@ fn main() -> ExitCode {
         .unwrap_or_else(|| {
             let ts = std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .map(|d| d.as_secs()).unwrap_or(0);
+                .map(|d| d.as_secs())
+                .unwrap_or(0);
             PathBuf::from(format!("screenshot-{ts}.png"))
         });
 
@@ -211,8 +252,11 @@ fn main() -> ExitCode {
     cfg.delay_secs = delay;
 
     match capture(&cfg) {
-        Ok(result) => { println!("{}", result.summary()); ExitCode::SUCCESS }
-        Err(e)     => fail(&e),
+        Ok(result) => {
+            println!("{}", result.summary());
+            ExitCode::SUCCESS
+        }
+        Err(e) => fail(&e),
     }
 }
 
@@ -227,8 +271,10 @@ mod tests {
         // Arrange / Act
         let r = Region::parse("100,200,800,600").unwrap();
         // Assert
-        assert_eq!(r.x, 100); assert_eq!(r.y, 200);
-        assert_eq!(r.w, 800); assert_eq!(r.h, 600);
+        assert_eq!(r.x, 100);
+        assert_eq!(r.y, 200);
+        assert_eq!(r.w, 800);
+        assert_eq!(r.h, 600);
     }
 
     #[test]
