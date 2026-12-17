@@ -140,3 +140,7 @@ the `sigmaos-screenshot-<version>` directory of a GitHub release tarball.
 
 See `README.md` for user-facing features, keybindings, and install
 instructions — keep it in sync when behavior changes.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-screenshot-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
