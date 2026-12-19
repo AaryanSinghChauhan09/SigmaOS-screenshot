@@ -1,6 +1,6 @@
 ---
 name: sigmaos-screenshot-maintenance
-description: Maintain SigmaOS-screenshot (sigmaos): Maintain SigmaOS-screenshot implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-screenshot (sigmaos): Maintain SigmaOS-screenshot implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-screenshot Maintenance & Parity Skill
