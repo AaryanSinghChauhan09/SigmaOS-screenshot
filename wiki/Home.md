@@ -1,6 +1,6 @@
 # SigmaOS-screenshot
 
-SigmaOS -screenshot component.
+> Forked from SigmaOS/omasnap (MIT). See `SIGMAOS_FORK.md`.
 
 ## Overview
 
