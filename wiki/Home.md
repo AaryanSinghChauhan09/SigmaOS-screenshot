@@ -1,7 +1,5 @@
 # SigmaOS-screenshot
 
-> Forked from SigmaOS/omasnap (MIT). See `SIGMAOS_FORK.md`.
-
 ## Overview
 
 `SigmaOS-screenshot` is a SigmaOS component repository. It follows the fleet-wide

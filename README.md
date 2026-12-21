@@ -1,7 +1,5 @@
 # SigmaOS Omasnap
 
-> Forked from SigmaOS/omasnap (MIT). See `SIGMAOS_FORK.md`.
-
 See the [releases](https://github.com/SigmaOS/omasnap/releases) for what changed in each version.
 
 A native Wayland screenshot and annotation overlay designed for SigmaOS and Hyprland.
