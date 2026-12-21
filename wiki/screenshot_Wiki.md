@@ -1,6 +1,6 @@
 # SigmaOS-screenshot Component Wiki
 
-SigmaOS SigmaOS-screenshot component
+SigmaOS-screenshot — Applications component for SigmaOS, inspired by Debian flameshot
 
 ## Overview
 
