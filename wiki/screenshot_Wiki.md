@@ -6,7 +6,7 @@ SigmaOS-screenshot — Applications component for SigmaOS, inspired by Debian fl
 
 SigmaOS-screenshot is a SigmaOS component. **Kind:** component · **Category:** sigmaos
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-screenshot`
 
 **Depends on:** (none)
 
