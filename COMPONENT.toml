@@ -1,5 +1,5 @@
 [component]
-name = "sigmaos-screenshot"
+name = "SigmaOS-screenshot"
 description = "Applications component for SigmaOS, inspired by Debian flameshot."
 id = "sigmaos-screenshot"
 kind = "component"
