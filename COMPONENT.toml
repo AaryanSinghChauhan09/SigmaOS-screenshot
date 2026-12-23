@@ -1,6 +1,6 @@
 [component]
 name = "sigmaos-screenshot"
-description = "SigmaOS-screenshot — Applications component for SigmaOS, inspired by Debian flameshot."
+description = "Applications component for SigmaOS, inspired by Debian flameshot."
 id = "sigmaos-screenshot"
 kind = "component"
 license = "GPL-3.0-or-later"
