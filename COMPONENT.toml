@@ -15,4 +15,4 @@ provides = ["sigmaos-screenshot"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
