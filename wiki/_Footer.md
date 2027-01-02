@@ -1,0 +1,1 @@
+**SigmaOS-screenshot** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-screenshot) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-screenshot/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
