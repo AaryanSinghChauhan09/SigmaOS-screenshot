@@ -1,6 +1,7 @@
 ## SigmaOS-screenshot
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-screenshot — Development Plan
 - [screenshot_Wiki](screenshot_Wiki.md) — SigmaOS-screenshot Component Wiki
 
 ## Fleet
